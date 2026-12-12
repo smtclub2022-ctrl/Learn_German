@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Wortweg — Your German journey</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--ink:#17211d;--muted:#758079;--paper:#f6f7f2;--white:#fff;--line:#e9ece5;--green:#226b50;--green-dark:#194f3c;--mint:#e2f1e7;--lime:#c8ec8d;--orange:#f4a16d;--lav:#eee9fb;--shadow:0 12px 40px rgba(27,52,40,.07);--radius:20px}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    .app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
+    .sidebar{background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px;padding:2px 10px 31px}.brand-mark{width:37px;height:37px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font:800 21px Manrope;transform:rotate(-5deg)}.brand-name{font:800 20px Manrope;letter-spacing:-.7px}.brand-name span{color:var(--green)}
+    .side-label{color:#a0aaa2;font-size:10px;font-weight:800;letter-spacing:1.4px;padding:0 12px;margin:12px 0 9px}.nav{display:grid;gap:5px}.nav-btn{display:flex;align-items:center;gap:13px;border:0;background:transparent;color:#738078;text-align:left;padding:12px;border-radius:12px;font-weight:600;transition:.18s}.nav-btn:hover{background:#f5f7f3;color:var(--ink)}.nav-btn.active{background:#eaf3ec;color:var(--green);font-weight:700}.nav-icon{width:19px;text-align:center;font-size:17px}
+    .side-bottom{margin-top:auto}.streak-card{padding:16px;border-radius:17px;background:#f8f6ef;margin-bottom:19px}.streak-top{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px}.streak-number{font:800 24px Manrope;margin:12px 0 3px}.streak-number small{font:500 12px 'DM Sans';color:var(--muted)}.streak-dots{display:flex;justify-content:space-between;margin-top:12px}.streak-day{text-align:center;color:#a1aaa2;font-size:9px}.streak-dot{width:19px;height:19px;border-radius:50%;background:#e9e9df;margin:0 auto 5px}.streak-dot.done{background:var(--lime);color:#355523;display:grid;place-items:center;font-size:11px}
+    .profile{display:flex;align-items:center;gap:11px;padding:12px 9px 0;border-top:1px solid var(--line)}.avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#f6d5bd;font-size:18px}.profile-name{font-weight:700;font-size:12px}.profile-sub{color:var(--muted);font-size:11px;margin-top:3px}
+    .main{max-width:1510px;width:100%;margin:auto;padding:28px 42px 54px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb strong{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:10px}.lang-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.lang-select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 30px 9px 11px;color:var(--ink);font-weight:600;outline:none}.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;display:grid;place-items:center}
+    .view{display:none}.view.active{display:block}.welcome-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:23px}.eyebrow{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:9px}h1,h2,h3,p{margin-top:0}h1{font:800 clamp(26px,3vw,36px) Manrope;letter-spacing:-1.5px;margin-bottom:7px}.subheading{color:var(--muted);font-size:14px;margin:0}.date-pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:10px 14px;font-size:12px;color:#66736a}
+    .hero{position:relative;overflow:hidden;border-radius:22px;background:var(--green);color:white;padding:28px 31px;display:flex;justify-content:space-between;align-items:center;min-height:203px;margin-bottom:19px}.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:13%;top:-113px;box-shadow:0 0 0 27px rgba(255,255,255,.035),0 0 0 54px rgba(255,255,255,.025)}.hero-content{position:relative;z-index:1;max-width:500px}.hero-kicker{color:#c6e8cd;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:11px}.hero h2{font:800 26px Manrope;letter-spacing:-.7px;margin-bottom:8px}.hero p{color:#d2e6d8;font-size:13px;margin:0;line-height:1.6}.hero-right{position:relative;z-index:1;text-align:right;min-width:170px}.hero-progress{width:94px;height:94px;border:7px solid rgba(255,255,255,.2);border-top-color:var(--lime);border-right-color:var(--lime);border-radius:50%;display:grid;place-items:center;margin-left:auto;margin-bottom:8px;transform:rotate(22deg)}.hero-progress span{transform:rotate(-22deg);font:800 18px Manrope}.hero-right small{color:#d2e6d8;font-size:11px}.hero-button{border:0;border-radius:10px;background:var(--lime);color:#20351f;padding:11px 16px;font-weight:800;margin-top:14px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.stat-emoji{font-size:16px}.stat-value{font:800 24px Manrope;margin:9px 0 1px;letter-spacing:-.5px}.stat-note{font-size:10px;color:#89948c}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section-heading h2{font:800 17px Manrope;letter-spacing:-.3px;margin:0}.text-link{color:var(--green);font-size:12px;font-weight:700;border:0;background:transparent}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.9fr);gap:19px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px}.level-list{display:grid;gap:9px}.level-row{display:grid;grid-template-columns:39px 1fr auto;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:13px;transition:.15s;cursor:pointer}.level-row:hover{border-color:#b8d5be;transform:translateY(-1px)}.level-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 12px Manrope}.level-icon.a1{background:#e4f2e7;color:#287348}.level-icon.a2{background:#e8f0fd;color:#466da8}.level-icon.b1{background:#f8eddb;color:#a0752c}.level-icon.b2{background:#eee9fb;color:#7259a8}.level-title{font-weight:700;font-size:12px}.level-desc{font-size:10px;color:var(--muted);margin-top:3px}.level-meta{text-align:right;font-size:10px;color:var(--muted)}.mini-track{width:60px;height:5px;background:#edf0eb;border-radius:5px;margin-top:6px;overflow:hidden}.mini-track i{height:100%;display:block;background:var(--green);border-radius:5px}.word-card{height:100%;background:#fbfaf7;border:1px solid #f0eee7;border-radius:15px;padding:18px;display:flex;flex-direction:column}.word-label{font-size:10px;color:#a09269;font-weight:800;letter-spacing:1px;text-transform:uppercase}.word-german{font:800 27px Manrope;margin:12px 0 2px}.word-pron{color:#96958d;font-size:11px}.word-translation{font-weight:700;margin:14px 0 5px}.word-example{color:#72766e;font-size:11px;line-height:1.6}.word-actions{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:14px}.small-action{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px;font-size:11px;color:#66736a}.heart-btn{margin-left:auto;border:0;background:transparent;font-size:18px;color:#b9bdb8}
+    .section-title{margin:3px 0 22px}.section-title h1{margin-bottom:6px}.section-title p{color:var(--muted);margin:0}.level-tabs,.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tab-btn,.filter-chip{border:1px solid var(--line);background:#fff;color:#647068;padding:9px 13px;border-radius:30px;font-size:11px;font-weight:700}.tab-btn.active,.filter-chip.active{background:var(--green);border-color:var(--green);color:white}
+    .journey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.unit-card{border:1px solid var(--line);background:#fff;border-radius:17px;padding:17px;transition:.15s}.unit-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}.unit-top{display:flex;align-items:flex-start;justify-content:space-between}.unit-badge{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:6px 8px;border-radius:7px}.badge-a1{background:#e4f2e7;color:#287348}.badge-a2{background:#e8f0fd;color:#466da8}.badge-b1{background:#f8eddb;color:#a0752c}.badge-b2{background:#eee9fb;color:#7259a8}.unit-card h3{font:700 15px Manrope;margin:13px 0 5px}.unit-card p{color:var(--muted);font-size:11px;margin-bottom:14px}.unit-bottom{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}.unit-start{border:0;background:var(--mint);color:var(--green);font-weight:800;padding:8px 11px;border-radius:8px;font-size:10px}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.search-box{flex:1;min-width:200px;position:relative}.search-box input{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:11px 13px 11px 37px;outline:none}.search-box input:focus{border-color:#8bb99a}.search-symbol{position:absolute;left:13px;top:10px;color:#96a098}.word-count{font-size:11px;color:var(--muted);margin-left:auto}.vocab-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vocab-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px}.vocab-symbol{width:34px;height:34px;background:#f2f5ef;border-radius:10px;display:grid;place-items:center;font-size:15px}.vocab-main{min-width:0;flex:1}.vocab-main strong{font:700 13px Manrope}.vocab-main small{display:block;color:var(--muted);font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vocab-translation{text-align:right;font-weight:600;font-size:11px}.vocab-translation small{display:block;color:#a0a9a0;font-weight:400;font-size:9px;margin-top:3px}.vocab-controls{display:flex;gap:2px}.vocab-controls button{border:0;background:transparent;color:#849087;padding:5px;font-size:15px}
+    .practice-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px}.quiz-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:24px;min-height:380px}.quiz-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.quiz-track{height:5px;border-radius:5px;background:#edf0eb;margin:13px 0 27px;overflow:hidden}.quiz-track i{height:100%;display:block;background:var(--green);transition:.3s}.quiz-prompt{text-align:center;margin:15px 0 26px}.quiz-prompt small{color:var(--muted);font-size:11px}.quiz-prompt h2{font:800 30px Manrope;margin:12px 0 4px;letter-spacing:-.8px}.quiz-prompt p{color:#889189;font-size:12px;margin:0}.answer-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.answer-btn{padding:13px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:left;font-weight:600;font-size:12px;transition:.15s}.answer-btn:hover{border-color:#a1c8a9;background:#f8fcf8}.answer-btn.correct{border-color:#59a66d;background:#e9f6ec;color:#24683b}.answer-btn.wrong{border-color:#df8981;background:#fff0ee;color:#a4413b}.answer-btn:disabled{cursor:default}.quiz-feedback{min-height:20px;text-align:center;margin:15px 0 3px;font-size:12px;font-weight:700}.quiz-next{display:block;margin:10px auto 0;border:0;background:var(--green);color:#fff;padding:11px 18px;border-radius:10px;font-weight:700}.quiz-side{display:grid;align-content:start;gap:12px}.goal-card{padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line)}.goal-card h3{font:700 13px Manrope;margin-bottom:14px}.goal-number{font:800 25px Manrope}.goal-number small{font:500 11px 'DM Sans';color:var(--muted)}.goal-bar{height:7px;background:#eef0e9;border-radius:10px;margin:11px 0 7px;overflow:hidden}.goal-bar i{height:100%;display:block;background:var(--green);border-radius:10px}.goal-card p{font-size:10px;color:var(--muted);margin:0}.tip-card{background:#f4f0fc;border-radius:16px;padding:17px}.tip-card h3{font:700 12px Manrope;margin:0 0 8px}.tip-card p{font-size:11px;color:#756b8b;line-height:1.6;margin:0}
+    .flash-wrap{max-width:690px;margin:0 auto}.flash-toolbar{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:13px}.flash-card{height:315px;background:#fff;border:1px solid var(--line);border-radius:23px;display:grid;place-items:center;text-align:center;padding:30px;cursor:pointer;box-shadow:var(--shadow);transition:.2s;position:relative;perspective:900px}.flash-inner{transition:transform .45s;transform-style:preserve-3d}.flash-card.flipped .flash-inner{transform:rotateY(180deg)}.flash-side{backface-visibility:hidden}.flash-back{transform:rotateY(180deg);position:absolute;inset:30px;display:flex;flex-direction:column;align-items:center;justify-content:center}.flash-front{display:flex;flex-direction:column;align-items:center}.flash-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#99a29b;font-weight:800}.flash-word{font:800 38px Manrope;letter-spacing:-1px;margin:18px 0 6px}.flash-hint{color:#9ba39c;font-size:11px}.flash-translation{font:800 27px Manrope;margin:15px 0 7px}.flash-example{font-size:12px;color:#78817a}.flash-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px}.round-control{width:43px;height:43px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:17px}.flash-controls .known-btn{border:0;background:var(--green);color:white;border-radius:12px;padding:13px 20px;font-weight:700;font-size:12px}.flash-controls .again-btn{border:1px solid var(--line);background:white;color:#617067;border-radius:12px;padding:12px 15px;font-size:12px}.flash-help{text-align:center;color:#98a198;font-size:10px;margin-top:13px}
+    .phrase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.phrase-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.phrase-category{font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--green)}.phrase-german{font:700 16px Manrope;margin:10px 0 4px}.phrase-english{color:#758079;font-size:11px}.phrase-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.phrase-hindi{font-size:11px;color:#4f5b52}.phrase-footer button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px}
+    .empty-state{grid-column:1/-1;text-align:center;padding:38px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#20392e;color:white;padding:11px 17px;border-radius:11px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-menu{display:none}
+    @media(max-width:1000px){.main{padding:24px}.app{grid-template-columns:210px minmax(0,1fr)}.dashboard-grid{grid-template-columns:1fr}.word-card{min-height:200px}.practice-layout{grid-template-columns:1fr}.quiz-side{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.app{display:block}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);display:block}.brand,.side-label,.side-bottom{display:none}.nav{display:flex;justify-content:space-around;gap:0}.nav-btn{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:7px 4px;min-width:54px;font-size:9px}.nav-icon{font-size:17px}.main{padding:19px 16px 98px}.topbar{margin-bottom:22px}.breadcrumb{font-size:11px}.lang-wrap>span{display:none}.lang-select{padding:8px 23px 8px 8px;font-size:11px}.hero{padding:23px 19px;min-height:185px}.hero h2{font-size:21px}.hero p{font-size:11px}.hero-right{min-width:100px}.hero-progress{width:73px;height:73px;border-width:6px}.hero-right small{font-size:9px}.hero-button{font-size:10px;padding:10px 11px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px}.stat-value{font-size:21px}.journey-grid,.vocab-list,.phrase-grid{grid-template-columns:1fr}.welcome-row{align-items:flex-start}.date-pill{display:none}.quiz-card{padding:18px}.answer-list{grid-template-columns:1fr}.quiz-side{grid-template-columns:1fr 1fr}.flash-card{height:280px}.section-title h1{font-size:28px}}
+    @media(max-width:380px){.quiz-side{grid-template-columns:1fr}.hero-right{min-width:80px}.hero-progress{width:62px;height:62px}.hero-button{padding:9px}.nav-btn{min-width:48px}}
+    .voice-chat{max-width:820px}.chat-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}.chat-intro{padding:18px 20px;background:#f8faf6;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6}.chat-messages{display:grid;gap:14px;padding:20px;min-height:250px;max-height:430px;overflow:auto}.chat-message{max-width:min(82%,560px);padding:12px 14px;border-radius:15px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.chat-message.user{justify-self:end;background:var(--green);color:#fff;border-bottom-right-radius:4px}.chat-message.assistant{justify-self:start;background:#f3f5f0;border-bottom-left-radius:4px}.chat-message small{display:block;margin-top:5px;opacity:.72;font-size:10px}.chat-message button{display:block;margin-top:9px;border:0;background:transparent;color:inherit;padding:0;font-size:11px;font-weight:700}.chat-composer{display:flex;gap:9px;padding:14px 16px;border-top:1px solid var(--line)}.chat-composer input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px 13px;outline:none}.chat-composer input:focus{border-color:#8bb99a}.chat-send,.chat-mic{border:0;border-radius:11px;padding:0 15px;font-weight:700}.chat-send{background:var(--green);color:#fff}.chat-mic{background:var(--mint);color:var(--green)}.chat-mic[aria-pressed="true"]{background:#fff0ee;color:#a4413b}.chat-status{min-height:19px;padding:0 17px 11px;color:var(--muted);font-size:11px}.chat-examples{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chat-examples button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 11px;color:#66736a;font-size:11px}.chat-note{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.6}@media(max-width:700px){.nav-btn{min-width:0;flex:1;padding-left:2px;padding-right:2px}.chat-composer{padding:12px 10px;gap:6px}.chat-send,.chat-mic{padding:0 11px}.chat-messages{padding:15px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Wortweg home"><span class="brand-mark">W</span><span class="brand-name">wort<span>weg</span></span></a>
+    <div class="side-label">YOUR CLASSROOM</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
+      <button class="nav-btn" data-view="journey"><span class="nav-icon">◈</span>My journey</button>
+      <button class="nav-btn" data-view="vocabulary"><span class="nav-icon">▤</span>Vocabulary</button>
+      <button class="nav-btn" data-view="flashcards"><span class="nav-icon">▣</span>Flashcards</button>
+      <button class="nav-btn" data-view="practice"><span class="nav-icon">✳</span>Practice</button>
+      <button class="nav-btn" data-view="phrases"><span class="nav-icon">☷</span>Phrasebook</button>
+      <button class="nav-btn" data-view="voice-chat"><span class="nav-icon">🎙</span><span class="nav-label">Talk</span></button>
+    </nav>
+    <div class="side-bottom">
+      <div class="streak-card">
+        <div class="streak-top"><span>🔥 &nbsp;Your streak</span><span>›</span></div>
+        <div class="streak-number"><span id="streak-count">1</span> <small>days</small></div>
+        <div class="streak-dots" id="streak-days"></div>
+      </div>
+      <div class="profile"><div class="avatar">👋</div><div><div class="profile-name">Language learner</div><div class="profile-sub">Future German speaker</div></div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">Your classroom &nbsp;›&nbsp; <strong id="crumb">Home</strong></div>
+      <div class="top-actions">
+        <label class="lang-wrap"><span>Learn from</span><select class="lang-select" id="language-select" aria-label="Choose your learning language"><option value="en">🇬🇧 English</option><option value="hi">🇮🇳 हिन्दी</option></select></label>
+        <button class="icon-btn" id="sound-toggle" title="Toggle German pronunciation" aria-label="Toggle pronunciation">🔊</button>
+      </div>
+    </header>
+    <section class="view active" id="view-home">
+      <div class="welcome-row"><div><div class="eyebrow" id="today-date"></div><h1>Your German story starts here.</h1><p class="subheading">A little German every day goes a long way. Ready?</p></div><div class="date-pill">✦ &nbsp; Your personal learning space</div></div>
+      <div class="hero">
+        <div class="hero-content"><div class="hero-kicker">YOUR LEARNING PATH · A1 BEGINNER</div><h2 id="hero-title">Hallo! Ready to say hello?</h2><p id="hero-copy">Start with the essentials, build a daily habit, and find your voice in German—one lovely little word at a time.</p><button class="hero-button" data-go="journey">Continue your journey &nbsp; →</button></div>
+        <div class="hero-right"><div class="hero-progress"><span id="hero-percent">0%</span></div><small>of your German journey</small></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-top"><span>Words learned</span><span class="stat-emoji">📚</span></div><div class="stat-value" id="stat-learned">0</div><div class="stat-note">Every word opens a door</div></div>
+        <div class="stat"><div class="stat-top"><span>Current streak</span><span class="stat-emoji">🔥</span></div><div class="stat-value"><span id="stat-streak">1</span> days</div><div class="stat-note">Keep your lovely momentum</div></div>
+        <div class="stat"><div class="stat-top"><span>Daily goal</span><span class="stat-emoji">🎯</span></div><div class="stat-value"><span id="stat-goal">0</span><small style="font:500 12px 'DM Sans';color:#89948c"> / 10 min</small></div><div class="stat-note">A few minutes make a difference</div></div>
+        <div class="stat"><div class="stat-top"><span>Words to explore</span><span class="stat-emoji">🌱</span></div><div class="stat-value" id="stat-total">0</div><div class="stat-note">From first hello to fluent</div></div>
+      </div>
+      <div class="dashboard-grid">
+        <div><div class="section-heading"><h2>Your four-step journey</h2><button class="text-link" data-go="journey">See full path →</button></div><div class="panel"><div class="level-list" id="level-overview"></div></div></div>
+        <div><div class="section-heading"><h2>A word for today</h2><button class="text-link" id="next-word">Another word ↻</button></div><div class="word-card" id="word-of-day"></div></div>
+      </div>
+    </section>
+    <section class="view" id="view-journey">
+      <div class="section-title"><div class="eyebrow">YOUR GERMAN ROADMAP</div><h1>Small steps. Big progress.</h1><p>Four levels, a world of new words—and your own pace all the way.</p></div>
+      <div class="level-tabs" id="journey-tabs"></div>
+      <div class="journey-grid" id="journey-grid"></div>
+    </section>
+    <section class="view" id="view-vocabulary">
+      <div class="section-title"><div class="eyebrow">YOUR WORD COLLECTION</div><h1>Words worth knowing.</h1><p>Explore, search, listen, and save the words you want to remember.</p></div>
+      <div class="toolbar"><div class="search-box"><span class="search-symbol">⌕</span><input id="word-search" type="search" placeholder="Search in German, English or Hindi…" aria-label="Search vocabulary"></div><span class="word-count" id="vocab-count"></span></div>
+      <div class="filter-row" id="vocab-filters"></div><div class="vocab-list" id="vocab-list"></div>
+    </section>
+    <section class="view" id="view-flashcards">
+      <div class="section-title"><div class="eyebrow">A LITTLE PRACTICE</div><h1>Flip your way to fluency.</h1><p>Think of the meaning, flip the card, and keep the words that stick.</p></div>
+      <div class="filter-row" id="flash-filters"></div><div class="flash-wrap" id="flash-content"></div>
+    </section>
+    <section class="view" id="view-practice">
+      <div class="section-title"><div class="eyebrow">MAKE IT STICK</div><h1>A few quick questions.</h1><p>Choose the right meaning. No pressure—every answer is practice.</p></div>
+      <div class="practice-layout"><div class="quiz-card" id="quiz-card"></div><aside class="quiz-side"><div class="goal-card"><h3>Today's little goal</h3><div class="goal-number"><span id="practice-minutes">0</span> <small>of 10 minutes</small></div><div class="goal-bar"><i id="goal-progress" style="width:0%"></i></div><p id="goal-copy">You're doing great—keep going!</p></div><div class="tip-card"><h3>💡 A tiny language tip</h3><p>Every German noun has a gender: <b>der</b> (masculine), <b>die</b> (feminine), or <b>das</b> (neuter). Learn the article together with every new word.</p></div></aside></div>
+    </section>
+    <section class="view" id="view-phrases">
+      <div class="section-title"><div class="eyebrow">WORDS FOR REAL LIFE</div><h1>Say it like you mean it.</h1><p>Useful German phrases to take along on your journey.</p></div>
+      <div class="toolbar"><div class="search-box"><span class="search-symbol">⌕</span><input id="phrase-search" type="search" placeholder="Search a phrase…" aria-label="Search phrases"></div><span class="word-count">Tap the speaker to hear German</span></div><div class="phrase-grid" id="phrase-grid"></div>
+    </section>
+    <section class="view" id="view-voice-chat">
+      <div class="section-title"><div class="eyebrow">SPEAK & LEARN</div><h1>English in. German out.</h1><p>Say or type an English phrase and hear the German translation.</p></div>
+      <div class="voice-chat">
+        <div class="chat-examples" aria-label="Try a phrase">
+          <button type="button" data-chat-prompt="Hello! How are you?">Hello! How are you?</button>
+          <button type="button" data-chat-prompt="I would like a coffee, please.">I would like a coffee, please.</button>
+          <button type="button" data-chat-prompt="Could you please help me?">Could you please help me?</button>
+        </div>
+        <div class="chat-card">
+          <div class="chat-intro">🎧 Allow microphone access to speak in English. German translations are spoken aloud when sound is enabled.</div>
+          <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Conversation">
+            <div class="chat-message assistant">Hallo! Send an English phrase from the phrasebook or a vocabulary word and I’ll translate it into German.<small>Try one of the examples below.</small></div>
+          </div>
+          <form class="chat-composer" id="chat-form">
+            <input id="chat-input" type="text" autocomplete="off" placeholder="Type an English phrase…" aria-label="English phrase to translate" required>
+            <button class="chat-mic" id="chat-mic" type="button" aria-label="Speak in English" aria-pressed="false">🎙 Speak</button>
+            <button class="chat-send" type="submit">Send</button>
+          </form>
+          <div class="chat-status" id="chat-status" role="status">Ready when you are.</div>
+        </div>
+        <p class="chat-note">This offline practice tool translates phrases in the Phrasebook and individual vocabulary words. It doesn’t translate arbitrary sentences. Microphone input needs browser speech-recognition support and may require a secure connection; your browser may process voice recognition online.</p>
+      </div>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+</div>
+<script>
+const curriculum=[
+{level:"A1",title:"First words & greetings",topic:"Hello, goodbye, and introducing yourself",words:[
+["hallo","hello","नमस्ते","ha-LOH","Hallo! Wie geht's?","Hello! How are you?","👋"],
+["Guten Morgen","good morning","सुप्रभात","GOO-ten MOR-gen","Guten Morgen, Anna!","Good morning, Anna!","🌅"],
+["Guten Tag","good day / hello","नमस्कार","GOO-ten tahk","Guten Tag, wie heißen Sie?","Hello, what is your name?","☀️"],
+["Guten Abend","good evening","शुभ संध्या","GOO-ten AH-bent","Guten Abend zusammen.","Good evening, everyone.","🌆"],
+["Tschüss","bye","अलविदा","choos","Tschüss, bis morgen!","Bye, see you tomorrow!","👋"],
+["bitte","please / you're welcome","कृपया / आपका स्वागत है","BIT-tuh","Ein Wasser, bitte.","A water, please.","🙏"],
+["danke","thank you","धन्यवाद","DAHN-kuh","Danke für deine Hilfe.","Thanks for your help.","💛"],
+["ja","yes","हाँ","yah","Ja, sehr gern!","Yes, gladly!","✅"],
+["nein","no","नहीं","nine","Nein, danke.","No, thank you.","❎"],
+["Entschuldigung","excuse me / sorry","माफ़ कीजिए","ent-SHOOL-dee-goong","Entschuldigung, wo ist der Bahnhof?","Excuse me, where is the station?","🙋"]]},
+{level:"A1",title:"People & family",topic:"Talk about the people in your life",words:[
+["die Familie","family","परिवार","dee fah-MEE-lee-uh","Meine Familie ist sehr nett.","My family is very nice.","👨‍👩‍👧"],
+["die Mutter","mother","माँ","dee MOOT-er","Meine Mutter heißt Sara.","My mother's name is Sara.","👩"],
+["der Vater","father","पिता","dare FAH-ter","Mein Vater kocht gern.","My father likes to cook.","👨"],
+["der Freund","friend (male)","दोस्त","dare froynt","Mein Freund wohnt in Berlin.","My friend lives in Berlin.","🤝"],
+["die Freundin","friend (female)","सहेली / दोस्त","dee FROYND-in","Meine Freundin spricht Deutsch.","My friend speaks German.","🤝"],
+["das Kind","child","बच्चा","dahs kint","Das Kind spielt im Garten.","The child is playing in the garden.","🧒"],
+["der Name","name","नाम","dare NAH-muh","Wie ist Ihr Name?","What is your name?","🏷️"],
+["heißen","to be called","कहलाना","HIGH-sen","Ich heiße Alex.","My name is Alex.","💬"],
+["wohnen","to live / reside","रहना","VOH-nen","Ich wohne in Hamburg.","I live in Hamburg.","🏠"],
+["sprechen","to speak","बोलना","SHPREH-khen","Sprechen Sie Englisch?","Do you speak English?","🗣️"]]},
+{level:"A1",title:"Everyday essentials",topic:"Numbers, time, and useful little words",words:[
+["eins","one","एक","ines","Ich habe eine Schwester.","I have one sister.","1️⃣"],
+["zwei","two","दो","tsvy","Zwei Kaffee, bitte.","Two coffees, please.","2️⃣"],
+["heute","today","आज","HOY-tuh","Heute ist Montag.","Today is Monday.","📅"],
+["morgen","tomorrow / morning","कल / सुबह","MOR-gen","Bis morgen!","See you tomorrow!","🌤️"],
+["der Tag","day","दिन","dare tahk","Der Tag ist schön.","The day is beautiful.","🌞"],
+["die Zeit","time","समय","dee tsyt","Hast du heute Zeit?","Do you have time today?","⌚"],
+["gut","good / well","अच्छा","goot","Mir geht es gut.","I am doing well.","👍"],
+["groß","big / tall","बड़ा / लंबा","grohs","Berlin ist eine große Stadt.","Berlin is a big city.","🏙️"],
+["klein","small","छोटा","kline","Das Café ist klein.","The café is small.","☕"],
+["und","and","और","oont","Kaffee und Kuchen, bitte.","Coffee and cake, please.","➕"]]},
+{level:"A1",title:"At home & around town",topic:"Find your way and feel at home",words:[
+["das Haus","house","घर","dahs hows","Das Haus ist sehr alt.","The house is very old.","🏠"],
+["die Wohnung","apartment","अपार्टमेंट","dee VOH-noong","Meine Wohnung hat zwei Zimmer.","My apartment has two rooms.","🏢"],
+["das Zimmer","room","कमरा","dahs TSIM-mer","Mein Zimmer ist hell.","My room is bright.","🛏️"],
+["die Straße","street","सड़क","dee SHTRAH-suh","Die Straße ist sehr lang.","The street is very long.","🛣️"],
+["der Bahnhof","train station","रेलवे स्टेशन","dare BAHN-hohf","Der Bahnhof ist dort.","The station is over there.","🚉"],
+["links","left","बाएँ","links","Gehen Sie links.","Go left.","⬅️"],
+["rechts","right","दाएँ","rekhts","Die Apotheke ist rechts.","The pharmacy is on the right.","➡️"],
+["hier","here","यहाँ","heer","Wohnen Sie hier?","Do you live here?","📍"],
+["wo","where","कहाँ","voh","Wo ist die Toilette?","Where is the restroom?","🧭"],
+["das Wasser","water","पानी","dahs VAHS-er","Ein Glas Wasser, bitte.","A glass of water, please.","💧"]]},
+{level:"A2",title:"Food, friends & free time",topic:"Order, share, and make plans",words:[
+["das Frühstück","breakfast","नाश्ता","dahs FROO-shtook","Das Frühstück ist um acht.","Breakfast is at eight.","🥐"],
+["das Gemüse","vegetables","सब्ज़ियाँ","dahs guh-MUE-zuh","Ich esse viel Gemüse.","I eat lots of vegetables.","🥕"],
+["lecker","delicious","स्वादिष्ट","LEK-er","Die Suppe ist wirklich lecker.","The soup is really delicious.","😋"],
+["bestellen","to order","ऑर्डर करना","buh-SHTEL-en","Wir möchten jetzt bestellen.","We'd like to order now.","🧾"],
+["spazieren gehen","to go for a walk","टहलने जाना","shpa-TSEE-ren GAY-en","Gehen wir spazieren?","Shall we go for a walk?","🚶"],
+["das Wochenende","weekend","सप्ताहांत","dahs VO-khen-en-duh","Am Wochenende besuche ich Freunde.","I visit friends at the weekend.","🗓️"],
+["treffen","to meet","मिलना","TREF-en","Wir treffen uns um sechs.","Let's meet at six.","🤝"],
+["einladen","to invite","आमंत्रित करना","INE-lah-den","Ich lade dich zum Essen ein.","I invite you to dinner.","💌"],
+["die Einladung","invitation","निमंत्रण","dee INE-lah-doong","Danke für die Einladung!","Thanks for the invitation!","✉️"],
+["gern","gladly / like to","खुशी से","gern","Ich lese gern am Abend.","I like reading in the evening.","📖"]]},
+{level:"A2",title:"Getting around",topic:"Travel, transport, and asking for help",words:[
+["die Fahrkarte","ticket","टिकट","dee FAHR-kar-tuh","Eine Fahrkarte nach München, bitte.","A ticket to Munich, please.","🎫"],
+["umsteigen","to change (trains)","ट्रेन बदलना","OOM-shty-gen","Sie müssen in Köln umsteigen.","You need to change in Cologne.","🚉"],
+["die Verspätung","delay","देरी","dee fer-SHPAY-toong","Der Zug hat zehn Minuten Verspätung.","The train is ten minutes late.","⏳"],
+["die Unterkunft","accommodation","रहने की जगह","dee OON-ter-koonft","Wir suchen eine günstige Unterkunft.","We're looking for affordable accommodation.","🛎️"],
+["buchen","to book","बुक करना","BOO-khen","Ich möchte ein Zimmer buchen.","I'd like to book a room.","📲"],
+["der Koffer","suitcase","सूटकेस","dare KOF-er","Mein Koffer ist sehr schwer.","My suitcase is very heavy.","🧳"],
+["unterwegs","on the way","रास्ते में","OON-ter-vayks","Wir sind schon unterwegs.","We're already on our way.","🚲"],
+["die Richtung","direction","दिशा","dee RIKH-toong","Ist das die richtige Richtung?","Is this the right direction?","🧭"],
+["die Kreuzung","intersection","चौराहा","dee KROY-tsoong","An der Kreuzung links abbiegen.","Turn left at the intersection.","🚦"],
+["ankommen","to arrive","पहुँचना","AHN-kom-en","Wann kommt der Zug an?","When does the train arrive?","🏁"]]},
+{level:"A2",title:"Work, study & daily life",topic:"Talk about routines and responsibilities",words:[
+["der Beruf","profession / job","पेशा","dare buh-ROOF","Was sind Sie von Beruf?","What do you do for a living?","💼"],
+["die Erfahrung","experience","अनुभव","dee er-FAH-roong","Ich habe Erfahrung im Verkauf.","I have experience in sales.","📋"],
+["die Ausbildung","vocational training","प्रशिक्षण","dee OWS-bil-doong","Sie macht eine Ausbildung.","She is doing vocational training.","🎓"],
+["sich bewerben","to apply","आवेदन करना","zikh buh-VER-ben","Ich bewerbe mich um die Stelle.","I'm applying for the position.","📝"],
+["die Besprechung","meeting","बैठक","dee buh-SHPREKH-oong","Die Besprechung beginnt um zehn.","The meeting starts at ten.","👥"],
+["pünktlich","punctual / on time","समय का पाबंद","PUENKT-likh","Der Bus ist heute pünktlich.","The bus is on time today.","⏰"],
+["erledigen","to take care of / complete","पूरा करना","er-LAY-dee-gen","Ich muss noch etwas erledigen.","I still have something to take care of.","✔️"],
+["vielleicht","perhaps / maybe","शायद","fee-LYKHT","Vielleicht komme ich später.","Maybe I'll come later.","🤔"],
+["deshalb","therefore / that's why","इसलिए","des-HAHLP","Es regnet, deshalb bleiben wir zu Hause.","It's raining, so we're staying home.","🌧️"],
+["wichtig","important","ज़रूरी","VIKH-tikh","Gesundheit ist sehr wichtig.","Health is very important.","⭐"]]},
+{level:"A2",title:"Shopping & everyday moments",topic:"Find your size, compare prices, and describe things",words:[
+["die Größe","size","आकार","dee GRUE-suh","Haben Sie das in Größe M?","Do you have this in size M?","📏"],
+["umtauschen","to exchange","बदलना","OOM-tow-shen","Kann ich das umtauschen?","Can I exchange this?","🔄"],
+["günstig","affordable / good value","किफ़ायती","GUENST-ikh","Das Geschäft hat günstige Preise.","The shop has affordable prices.","🏷️"],
+["die Rechnung","bill / invoice","बिल","dee REKH-noong","Die Rechnung, bitte.","The bill, please.","🧾"],
+["bar","in cash","नकद","bar","Kann ich bar bezahlen?","Can I pay in cash?","💶"],
+["bequem","comfortable","आरामदायक","buh-KVAYM","Diese Schuhe sind sehr bequem.","These shoes are very comfortable.","👟"],
+["die Auswahl","selection / choice","चुनाव","dee OWS-vahl","Die Auswahl ist wirklich groß.","The selection is really big.","🛍️"],
+["vergleichen","to compare","तुलना करना","fer-GLY-khen","Ich vergleiche zuerst die Preise.","I'll compare the prices first.","⚖️"],
+["die Quittung","receipt","रसीद","dee KVIT-oong","Brauchen Sie eine Quittung?","Do you need a receipt?","🧾"],
+["kaputt","broken","टूटा हुआ","kah-PUT","Mein Handy ist kaputt.","My phone is broken.","📱"]]},
+{level:"B1",title:"Opinions & conversations",topic:"Share your point of view and give reasons",words:[
+["die Meinung","opinion","राय","dee MY-noong","Meiner Meinung nach ist das eine gute Idee.","In my opinion, that's a good idea.","💭"],
+["überzeugen","to convince","राज़ी करना","ue-ber-TSOY-gen","Das Argument hat mich überzeugt.","The argument convinced me.","🗣️"],
+["zustimmen","to agree","सहमत होना","TSOO-shtim-en","Da kann ich dir nur zustimmen.","I can only agree with you there.","🤝"],
+["der Vorschlag","suggestion","सुझाव","dare FOR-shlahk","Das ist ein interessanter Vorschlag.","That's an interesting suggestion.","💡"],
+["allerdings","however / admittedly","हालाँकि","AHL-er-dings","Das stimmt, allerdings gibt es ein Problem.","That's true; however, there's a problem.","↔️"],
+["einerseits","on one hand","एक ओर से","INE-er-zites","Einerseits ist es teuer.","On one hand, it's expensive.","⚖️"],
+["andererseits","on the other hand","दूसरी ओर","AHN-der-er-zites","Andererseits spart man viel Zeit.","On the other hand, you save a lot of time.","🔄"],
+["die Entscheidung","decision","फ़ैसला","dee ent-SHY-doong","Das war keine leichte Entscheidung.","That wasn't an easy decision.","🧩"],
+["begründen","to justify / give reasons","कारण बताना","buh-GRUEN-den","Können Sie Ihre Meinung begründen?","Can you explain your reasoning?","🔍"],
+["das Gespräch","conversation","बातचीत","dahs guh-SHPREKH","Das Gespräch war sehr angenehm.","The conversation was very pleasant.","💬"]]},
+{level:"B1",title:"Travel, culture & experiences",topic:"Tell stories and discover new places",words:[
+["die Sehenswürdigkeit","sight / landmark","दर्शनीय स्थल","dee ZAY-ens-vuer-dikh-kite","Die Stadt hat viele Sehenswürdigkeiten.","The city has many sights.","🏛️"],
+["die Umgebung","surroundings / area","आस-पास का इलाक़ा","dee oom-GAY-boong","Die Umgebung ist wunderschön.","The surrounding area is beautiful.","🌄"],
+["sich lohnen","to be worth it","फ़ायदेमंद होना","zikh LOH-nen","Der Ausflug hat sich wirklich gelohnt.","The trip was really worth it.","✨"],
+["die Reise","journey / trip","यात्रा","dee RYE-zuh","Die Reise dauert ungefähr drei Stunden.","The journey takes about three hours.","🗺️"],
+["die Gelegenheit","opportunity","अवसर","dee guh-LAY-gen-hite","Bei Gelegenheit zeige ich dir die Fotos.","I'll show you the photos when I get a chance.","📷"],
+["beeindruckend","impressive","प्रभावशाली","buh-IN-drook-ent","Die Ausstellung war sehr beeindruckend.","The exhibition was very impressive.","🖼️"],
+["sich erinnern","to remember","याद करना","zikh er-IN-ern","Ich erinnere mich gern an die Reise.","I have fond memories of the trip.","🧠"],
+["die Erfahrung","experience","अनुभव","dee er-FAH-roong","Das war eine unvergessliche Erfahrung.","That was an unforgettable experience.","🌱"],
+["empfehlen","to recommend","सिफ़ारिश करना","emp-FAY-len","Welches Restaurant würden Sie empfehlen?","Which restaurant would you recommend?","⭐"],
+["die Unterkunft","accommodation","रहने की जगह","dee OON-ter-koonft","Die Unterkunft lag direkt am See.","The accommodation was right by the lake.","🏕️"]]},
+{level:"B1",title:"Health, habits & wellbeing",topic:"Look after yourself and communicate clearly",words:[
+["die Gesundheit","health","स्वास्थ्य","dee guh-ZOONT-hite","Gesundheit ist unser wichtigstes Gut.","Health is our most valuable asset.","💚"],
+["sich fühlen","to feel","महसूस करना","zikh FUE-len","Wie fühlst du dich heute?","How are you feeling today?","🌤️"],
+["die Gewohnheit","habit","आदत","dee guh-VOHN-hite","Spazierengehen ist eine gute Gewohnheit.","Walking is a good habit.","🔁"],
+["sich erholen","to rest / recover","आराम करना","zikh er-HOH-len","Im Urlaub kann ich mich gut erholen.","I can relax well on holiday.","🧘"],
+["die Bewegung","movement / exercise","व्यायाम","dee buh-VAY-goong","Regelmäßige Bewegung tut gut.","Regular exercise is good for you.","🚴"],
+["die Ernährung","nutrition / diet","आहार","dee er-NAY-roong","Eine ausgewogene Ernährung ist wichtig.","A balanced diet is important.","🥗"],
+["die Vorsorge","preventive care","निवारक देखभाल","dee FOR-zor-guh","Vorsorge ist besser als Behandlung.","Prevention is better than treatment.","🩺"],
+["der Termin","appointment","अपॉइंटमेंट","dare ter-MEEN","Ich habe morgen einen Arzttermin.","I have a doctor's appointment tomorrow.","📅"],
+["sich entspannen","to relax","आराम करना","zikh ent-SHPAN-en","Am Wochenende möchte ich mich entspannen.","I'd like to relax at the weekend.","🛁"],
+["die Beschwerde","complaint / symptom","शिकायत / तकलीफ़","dee buh-SHVAIR-duh","Was für Beschwerden haben Sie?","What symptoms are you experiencing?","🩹"]]},
+{level:"B1",title:"Work & future plans",topic:"Talk about goals, skills, and new possibilities",words:[
+["die Herausforderung","challenge","चुनौती","dee her-OWS-for-der-oong","Die neue Aufgabe ist eine spannende Herausforderung.","The new role is an exciting challenge.","🧗"],
+["die Fähigkeit","ability / skill","क्षमता","dee FAY-ikh-kite","Kommunikation ist eine wichtige Fähigkeit.","Communication is an important skill.","🎯"],
+["die Voraussetzung","requirement / prerequisite","आवश्यक शर्त","dee FOR-ows-setsoong","Gute Deutschkenntnisse sind eine Voraussetzung.","Good German skills are a requirement.","📌"],
+["sich entwickeln","to develop","विकसित होना","zikh ent-VIK-eln","Die Technik entwickelt sich schnell.","Technology is developing quickly.","📈"],
+["die Möglichkeit","possibility / opportunity","संभावना","dee MUEG-likh-kite","Gibt es die Möglichkeit, im Homeoffice zu arbeiten?","Is there an opportunity to work from home?","🚪"],
+["verantwortlich","responsible","ज़िम्मेदार","fer-ANT-vort-likh","Sie ist für das Projekt verantwortlich.","She is responsible for the project.","🧑‍💼"],
+["zuverlässig","reliable","भरोसेमंद","TSOO-fer-less-ikh","Unser Team ist sehr zuverlässig.","Our team is very reliable.","🛠️"],
+["die Weiterbildung","further training","आगे की ट्रेनिंग","dee VY-ter-bil-doong","Ich mache eine Weiterbildung im Herbst.","I'm doing further training in autumn.","📚"],
+["das Ziel","goal","लक्ष्य","dahs tseel","Mein Ziel ist es, fließend Deutsch zu sprechen.","My goal is to speak German fluently.","🏁"],
+["erreichen","to achieve / reach","हासिल करना","er-RY-khen","Gemeinsam können wir viel erreichen.","Together we can achieve a lot.","🙌"]]},
+{level:"B2",title:"Nuance & precise expression",topic:"Express complex thoughts with confidence",words:[
+["die Voraussetzung","prerequisite / condition","पूर्वशर्त","dee FOR-ows-setsoong","Eine gründliche Vorbereitung ist Voraussetzung für den Erfolg.","Thorough preparation is a prerequisite for success.","🧩"],
+["infolgedessen","as a result / consequently","परिणामस्वरूप","in-FOL-guh-des-en","Die Nachfrage stieg; infolgedessen wurden die Preise angepasst.","Demand increased; as a result, prices were adjusted.","📊"],
+["nichtsdestotrotz","nevertheless","इसके बावजूद","nikhts-des-tohts","Die Aufgabe war schwierig, nichtsdestotrotz haben wir sie erledigt.","The task was difficult; nevertheless, we completed it.","💪"],
+["die Auffassung","view / understanding","नज़रिया","dee OWF-ah-soong","Diese Auffassung wird von vielen Fachleuten geteilt.","Many experts share this view.","👓"],
+["berücksichtigen","to take into account","ध्यान में रखना","buh-RUEK-zikh-tig-en","Wir müssen alle verfügbaren Daten berücksichtigen.","We must take all available data into account.","📋"],
+["die Auswirkung","impact / effect","प्रभाव","dee OWS-veer-koong","Die Entscheidung hat langfristige Auswirkungen.","The decision has long-term effects.","🌊"],
+["ausschlaggebend","decisive / determining","निर्णायक","OWS-shlahk-gay-bent","Für den Erfolg war Teamarbeit ausschlaggebend.","Teamwork was decisive for success.","🔑"],
+["die Herangehensweise","approach / method","दृष्टिकोण","dee her-AHN-gay-ens-vy-zuh","Wir brauchen eine neue Herangehensweise.","We need a new approach.","🛤️"],
+["nachvollziehbar","comprehensible / understandable","समझने योग्य","NAHK-fol-tsee-bar","Ihre Erklärung ist logisch und nachvollziehbar.","Your explanation is logical and clear.","🔎"],
+["die Erkenntnis","insight / finding","अंतर्दृष्टि","dee er-KENT-nis","Die Studie liefert wichtige neue Erkenntnisse.","The study provides important new insights.","💡"]]},
+{level:"B2",title:"Society, media & environment",topic:"Discuss the issues shaping our world",words:[
+["die Nachhaltigkeit","sustainability","स्थिरता / सतत विकास","dee NAHK-halt-ikh-kite","Nachhaltigkeit spielt eine immer größere Rolle.","Sustainability is playing an increasingly important role.","♻️"],
+["die Voraussetzung","condition / prerequisite","शर्त","dee FOR-ows-setsoong","Transparenz ist eine wichtige Voraussetzung für Vertrauen.","Transparency is an important condition for trust.","🤝"],
+["die Maßnahme","measure / action","उपाय","dee MAHS-nah-muh","Die Regierung plant neue Maßnahmen zum Klimaschutz.","The government is planning new climate-protection measures.","🌍"],
+["die Bevölkerung","population","जनसंख्या","dee buh-FUELK-er-oong","Die Bevölkerung wurde über die Änderungen informiert.","The population was informed about the changes.","🏙️"],
+["die Entwicklung","development","विकास","dee ent-VIK-loong","Die Entwicklung der letzten Jahre ist bemerkenswert.","The development of recent years is remarkable.","📈"],
+["sich auseinandersetzen","to engage with / examine","गहराई से समझना","zikh OWS-in-ahn-der-zet-sen","Wir müssen uns mit den Folgen auseinandersetzen.","We need to engage with the consequences.","🔍"],
+["die Berichterstattung","media coverage","मीडिया रिपोर्टिंग","dee buh-RIKHT-er-shtat-oong","Die Berichterstattung war ausführlich.","The media coverage was extensive.","📰"],
+["umstritten","controversial","विवादास्पद","OOM-shtrit-en","Der Vorschlag ist in der Öffentlichkeit umstritten.","The proposal is controversial in public.","⚖️"],
+["die Verantwortung","responsibility","ज़िम्मेदारी","dee fer-ANT-vort-oong","Jeder trägt Verantwortung für die Umwelt.","Everyone bears responsibility for the environment.","🌱"],
+["maßgeblich","significant / decisive","महत्वपूर्ण / निर्णायक","MAHS-gay-blikh","Bildung trägt maßgeblich zur Chancengleichheit bei.","Education contributes significantly to equal opportunity.","🎓"]]},
+{level:"B2",title:"Professional communication",topic:"Sound natural in meetings, emails, and discussions",words:[
+["die Stellungnahme","statement / position","वक्तव्य","dee SHTEL-oong-nah-muh","Wir bitten um Ihre Stellungnahme bis Freitag.","Please send us your statement by Friday.","📨"],
+["in Betracht ziehen","to consider","विचार करना","in buh-TRAHKHt tsee-en","Wir ziehen auch eine andere Lösung in Betracht.","We're also considering another solution.","🤔"],
+["die Rückmeldung","feedback / response","प्रतिक्रिया","dee RUEK-mel-doong","Vielen Dank für Ihre schnelle Rückmeldung.","Thank you for your prompt response.","📩"],
+["etwas in die Wege leiten","to initiate / set in motion","शुरू करना","ET-vahs in dee VAY-guh LITE-en","Wir haben bereits die ersten Schritte in die Wege geleitet.","We've already initiated the first steps.","🚀"],
+["die Frist","deadline / time limit","समय-सीमा","dee frist","Die Frist endet am kommenden Montag.","The deadline ends next Monday.","⏳"],
+["sich abstimmen","to coordinate / agree","तालमेल बिठाना","zikh AHP-shtim-en","Die Abteilungen müssen sich enger abstimmen.","The departments need to coordinate more closely.","🔗"],
+["die Umsetzung","implementation","कार्यान्वयन","dee OOM-zetsoong","Die Umsetzung des Plans beginnt im Juni.","Implementation of the plan starts in June.","🧰"],
+["gewährleisten","to ensure / guarantee","सुनिश्चित करना","guh-VAIR-lysten","Wir müssen einen reibungslosen Ablauf gewährleisten.","We must ensure a smooth process.","✅"],
+["die Zuständigkeit","responsibility / jurisdiction","अधिकार-क्षेत्र","dee TSOO-shten-dikh-kite","Die Zuständigkeit liegt bei der Personalabteilung.","Responsibility lies with the HR department.","🗂️"],
+["hinsichtlich","with regard to","के संबंध में","HIN-zikh-tlikh","Hinsichtlich des Zeitplans gibt es noch Fragen.","There are still questions regarding the schedule.","📑"]]},
+{level:"B2",title:"Idioms, tone & natural German",topic:"Catch the nuance behind fluent everyday speech",words:[
+["Das kommt darauf an.","It depends.","यह निर्भर करता है।","dahs komt dah-ROWF ahn","Ob wir fahren? Das kommt darauf an.","Are we going? It depends.","🎭"],
+["im Großen und Ganzen","by and large / on the whole","कुल मिलाकर","im GROH-sen oont GAHN-tsen","Im Großen und Ganzen war die Reise ein Erfolg.","On the whole, the trip was a success.","🌐"],
+["auf jeden Fall","definitely / in any case","बिल्कुल / हर हाल में","owf YAY-den fahl","Auf jeden Fall rufe ich dich morgen an.","I'll definitely call you tomorrow.","✔️"],
+["inzwischen","meanwhile / by now","इस बीच / अब तक","in-TSVIS-hen","Inzwischen habe ich mich gut eingelebt.","By now I've settled in well.","⌛"],
+["das ist mir entgangen","I missed that / that escaped me","मुझे इसका पता नहीं चला","dahs ist meer ent-GANG-en","Die Änderung ist mir leider entgangen.","Unfortunately, I missed the change.","🙈"],
+["Bescheid geben","to let someone know","सूचित करना","buh-SHYT gay-ben","Gib mir bitte Bescheid, sobald du da bist.","Please let me know as soon as you get there.","📣"],
+["die Nase voll haben","to be fed up","तंग आ जाना","dee NAH-zuh fol HAH-ben","Ich habe die Nase voll von dem Lärm.","I'm fed up with the noise.","🙄"],
+["etwas auf die Beine stellen","to organize / pull something off","कुछ सफलतापूर्वक करना","ET-vahs owf dee BY-nuh shtel-en","Das Team hat ein tolles Fest auf die Beine gestellt.","The team organized a wonderful party.","🎉"],
+["sich etwas zu Herzen nehmen","to take something to heart","किसी बात को दिल से लेना","zikh ET-vahs tsoo HAIR-tsen nay-men","Sie hat sich den Rat zu Herzen genommen.","She took the advice to heart.","❤️"],
+["es lohnt sich","it's worth it","यह फ़ायदेमंद है","es lohnt zikh","Es lohnt sich, regelmäßig zu üben.","It's worth practising regularly.","🌟"]]}
+,{level:"A1",title:"In the kitchen",topic:"Cooking, utensils, and everyday meals",words:[
+["die Küche","kitchen","रसोईघर","dee KUE-kheh","Unsere Küche ist hell.","Our kitchen is bright.","🍳"],
+["der Kühlschrank","refrigerator","रेफ्रिजरेटर","dare KUEHL-shrahnk","Die Milch steht im Kühlschrank.","The milk is in the refrigerator.","🧊"],
+["der Herd","stove","चूल्हा","dare hurt","Die Suppe steht auf dem Herd.","The soup is on the stove.","🔥"],
+["der Tisch","table","मेज़","dare tish","Das Essen steht auf dem Tisch.","The food is on the table.","🍽️"],
+["der Teller","plate","प्लेट","dare TEL-er","Der Teller ist leer.","The plate is empty.","🍽️"],
+["die Tasse","cup","कप","dee TAS-suh","Ich trinke Kaffee aus der Tasse.","I drink coffee from the cup.","☕"],
+["das Messer","knife","चाकू","dahs MES-ser","Das Messer ist scharf.","The knife is sharp.","🔪"],
+["die Gabel","fork","काँटा","dee GAH-bel","Ich brauche eine Gabel.","I need a fork.","🍴"],
+["der Löffel","spoon","चम्मच","dare LEUF-fel","Der Löffel liegt neben dem Teller.","The spoon is next to the plate.","🥄"],
+["kochen","to cook","पकाना","KOH-khen","Meine Mutter kocht heute.","My mother is cooking today.","🥘"],
+["backen","to bake","बेक करना","BAK-en","Sie backt einen Kuchen.","She bakes a cake.","🥧"],
+["das Rezept","recipe","विधि","dahs reh-TSEPT","Hast du ein gutes Rezept?","Do you have a good recipe?","📖"]]}
+,{level:"A1",title:"At the market",topic:"Vegetables, fruit, prices, and fresh food",words:[
+["der Markt","market","बाज़ार","dare markt","Der Markt ist am Samstag geöffnet.","The market is open on Saturday.","🧺"],
+["das Obst","fruit","फल","dahs opst","Ich kaufe frisches Obst.","I buy fresh fruit.","🍎"],
+["das Gemüse","vegetables","सब्ज़ियाँ","dahs guh-MUE-zuh","Das Gemüse ist billig.","The vegetables are inexpensive.","🥦"],
+["der Apfel","apple","सेब","dare AHP-fel","Ein Apfel kostet einen Euro.","One apple costs one euro.","🍏"],
+["die Banane","banana","केला","dee bah-NAH-nuh","Ich möchte zwei Bananen.","I'd like two bananas.","🍌"],
+["die Kartoffel","potato","आलू","dee kar-TOF-fel","Wir kochen die Kartoffeln.","We cook the potatoes.","🥔"],
+["die Tomate","tomato","टमाटर","dee toh-MAH-tuh","Die Tomate ist sehr frisch.","The tomato is very fresh.","🍅"],
+["die Zwiebel","onion","प्याज़","dee TSVEE-bel","Eine Zwiebel, bitte.","One onion, please.","🧅"],
+["der Preis","price","कीमत","dare pryse","Wie ist der Preis?","What is the price?","🏷️"],
+["die Tüte","bag","थैली","dee TU-teh","Brauchen Sie eine Tüte?","Do you need a bag?","🛍️"],
+["wiegen","to weigh","तौलना","VEE-gen","Das Obst wiegt ein Kilogramm.","The fruit weighs one kilogram.","⚖️"],
+["ein Kilo","one kilo","एक किलो","ine KEE-loh","Ein Kilo Äpfel, bitte.","One kilo of apples, please.","⚖️"]]}
+,{level:"A1",title:"Shopping mall",topic:"Stores, clothing, and directions in a mall",words:[
+["das Einkaufszentrum","shopping center","शॉपिंग मॉल","dahs INE-kaufs-tsen-troom","Das Einkaufszentrum ist groß.","The shopping center is big.","🏬"],
+["das Geschäft","shop / store","दुकान","dahs guh-SHEFT","Das Geschäft öffnet um neun.","The store opens at nine.","🏪"],
+["die Kleider","clothes","कपड़े","dee KLY-dur","Die Kleider sind modern.","The clothes are modern.","👕"],
+["das Hemd","shirt","कमीज़","dahs hemt","Ich kaufe ein blaues Hemd.","I'm buying a blue shirt.","👔"],
+["die Hose","pants / trousers","पैंट","dee HOH-zuh","Diese Hose ist zu lang.","These pants are too long.","👖"],
+["die Schuhe","shoes","जूते","dee SHOO-uh","Meine Schuhe sind bequem.","My shoes are comfortable.","👟"],
+["anprobieren","to try on","पहनकर देखना","AHN-pro-bee-ren","Kann ich diese Jacke anprobieren?","Can I try on this jacket?","👗"],
+["passen","to fit","फिट होना","PASS-en","Die Größe passt mir.","The size fits me.","📏"],
+["die Kasse","cash register / checkout","कैश काउंटर","dee KAS-suh","Zahlen Sie bitte an der Kasse.","Please pay at the checkout.","🧾"],
+["die Verkäuferin","saleswoman","दुकानदार महिला","dee fer-KOY-fer-in","Die Verkäuferin ist freundlich.","The saleswoman is friendly.","🛍️"]]}
+,{level:"A1",title:"At the hospital",topic:"Health care, people, and appointments",words:[
+["das Krankenhaus","hospital","अस्पताल","dahs KRAN-khen-hows","Das Krankenhaus ist in der Nähe.","The hospital is nearby.","🏥"],
+["der Arzt","doctor (male)","डॉक्टर","dare artst","Der Arzt untersucht mich.","The doctor examines me.","🩺"],
+["die Ärztin","doctor (female)","डॉक्टर महिला","dee ERR-stin","Die Ärztin ist sehr freundlich.","The doctor is very friendly.","👩‍⚕️"],
+["die Krankenschwester","nurse","नर्स","dee KRANK-en-shves-ter","Die Krankenschwester hilft mir.","The nurse helps me.","👩‍⚕️"],
+["die Medizin","medicine","दवा","dee meh-di-ZEEN","Die Medizin schmeckt bitter.","The medicine tastes bitter.","💊"],
+["die Apotheke","pharmacy","दवा की दुकान","dee ah-po-TEH-kuh","Die Apotheke öffnet um acht.","The pharmacy opens at eight.","💊"],
+["die Schmerzen","pain","दर्द","dee SHMER-tsen","Ich habe starke Schmerzen.","I have severe pain.","🤕"],
+["der Notfall","emergency","आपात स्थिति","dare NOT-fahl","Das ist ein Notfall.","This is an emergency.","🚨"],
+["der Termin","appointment","अपॉइंटमेंट","dare ter-MEEN","Ich habe einen Termin um zehn.","I have an appointment at ten.","📅"],
+["die Untersuchung","examination","जांच","dee oom-ter-ZOO-khoong","Die Untersuchung dauert zehn Minuten.","The examination lasts ten minutes.","🔬"],
+["medizinisch","medical","चिकित्सकीय","meh-dee-TEE-nish","Ich brauche medizinische Hilfe.","I need medical help.","🏥"],
+["gesund","healthy","स्वस्थ","guh-ZOONT","Ich fühle mich wieder gesund.","I feel healthy again.","💚"]]}
+,{level:"A1",title:"At school",topic:"Classroom words and talking about learning",words:[
+["die Schule","school","स्कूल","dee SHOO-luh","Die Schule beginnt um acht.","School begins at eight.","🏫"],
+["der Lehrer","teacher (male)","शिक्षक","dare LAY-rer","Der Lehrer erklärt die Aufgabe.","The teacher explains the exercise.","👨‍🏫"],
+["die Lehrerin","teacher (female)","शिक्षिका","dee LAY-rer-in","Die Lehrerin spricht langsam.","The teacher speaks slowly.","👩‍🏫"],
+["die Klasse","class","कक्षा","dee KLAS-suh","Unsere Klasse lernt Deutsch.","Our class learns German.","🧑‍🎓"],
+["der Schüler","student (male)","विद्यार्थी","dare SHUE-lur","Der Schüler liest das Buch.","The student reads the book.","🧑‍🎓"],
+["die Schülerin","student (female)","विद्यार्थिनी","dee SHUE-lur-in","Die Schülerin schreibt einen Satz.","The student writes a sentence.","👩‍🎓"],
+["das Buch","book","किताब","dahs bookh","Das Buch ist neu.","The book is new.","📚"],
+["das Heft","notebook","कापी","dahs heft","Schreib die Wörter ins Heft.","Write the words in the notebook.","📓"],
+["der Stift","pen","कलम","dare shtift","Kann ich deinen Stift haben?","Can I have your pen?","🖊️"],
+["die Hausaufgabe","homework","गृहकार्य","dee HOWS-owf-gah-buh","Die Hausaufgabe ist einfach.","The homework is easy.","✏️"],
+["die Prüfung","exam","परीक्षा","dee PROO-foong","Morgen schreiben wir eine Prüfung.","Tomorrow we have an exam.","📝"],
+["lernen","to learn","सीखना","LER-nen","Ich lerne jeden Tag Deutsch.","I learn German every day.","🎓"]]}
+,{level:"A2",title:"At the office",topic:"Workplace people, tasks, and communication",words:[
+["das Büro","office","कार्यालय","dahs boo-ROH","Das Büro ist im zweiten Stock.","The office is on the second floor.","🏢"],
+["der Kollege","colleague (male)"," सहकर्मी","dare koh-LAY-guh","Mein Kollege arbeitet in Berlin.","My colleague works in Berlin.","👨‍💼"],
+["die Kollegin","colleague (female)"," सहकर्मी","dee koh-LAY-gin","Meine Kollegin hilft mir.","My colleague helps me.","👩‍💼"],
+["der Computer","computer","कंप्यूटर","dare kom-PEW-ter","Der Computer startet langsam.","The computer starts slowly.","💻"],
+["die E-Mail","email","ईमेल","dee E-MAIL","Ich sende dir eine E-Mail.","I'll send you an email.","📧"],
+["der Drucker","printer","प्रिंटर","dare DROO-kur","Der Drucker braucht Papier.","The printer needs paper.","🖨️"],
+["die Pause","break","ब्रेक","dee POW-zuh","Wir machen um zwölf eine Pause.","We take a break at twelve.","☕"],
+["die Aufgabe","task","कार्य","dee OWF-gah-buh","Die Aufgabe ist wichtig.","The task is important.","📋"],
+["das Projekt","project","परियोजना","dahs pro-YEK-t","Das Projekt beginnt morgen.","The project starts tomorrow.","🚧"],
+["die Besprechung","meeting","बैठक","dee buh-SHPREKH-oong","Die Besprechung dauert eine Stunde.","The meeting lasts one hour.","👥"]]}
+];
+const phrases=[
+["Hallo! Wie geht es Ihnen?","Hello! How are you?","नमस्ते! आप कैसे हैं?","Greetings"],
+["Ich hätte gern einen Kaffee, bitte.","I would like a coffee, please.","मुझे एक कॉफ़ी चाहिए, कृपया।","At a café"],
+["Können Sie mir bitte helfen?","Could you please help me?","क्या आप कृपया मेरी मदद कर सकते हैं?","Helpful phrases"],
+["Wie komme ich zum Bahnhof?","How do I get to the station?","मैं स्टेशन कैसे पहुँचूँ?","Getting around"],
+["Ich verstehe das nicht ganz.","I don't quite understand that.","मैं यह पूरी तरह नहीं समझा/समझी।","Conversation"],
+["Könnten Sie das bitte wiederholen?","Could you please repeat that?","क्या आप कृपया इसे दोहरा सकते हैं?","Conversation"],
+["Was kostet das?","How much does that cost?","इसकी कीमत कितनी है?","Shopping"],
+["Die Rechnung, bitte.","The bill, please.","बिल दीजिए, कृपया।","At a café"],
+["Ich lerne Deutsch.","I'm learning German.","मैं जर्मन सीख रहा/रही हूँ।","Introductions"],
+["Können Sie etwas langsamer sprechen?","Could you speak a little more slowly?","क्या आप थोड़ा धीरे बोल सकते हैं?","Conversation"],
+["Ich hätte gern einen Termin.","I would like an appointment.","मुझे एक अपॉइंटमेंट चाहिए।","At the doctor"],
+["Vielen Dank für Ihre Hilfe.","Thank you very much for your help.","आपकी मदद के लिए बहुत धन्यवाद।","Helpful phrases"],
+["Ich bin auf dem Weg.","I'm on my way.","मैं रास्ते में हूँ।","Getting around"],
+["Das klingt nach einer guten Idee.","That sounds like a good idea.","यह एक अच्छा विचार लगता है।","Conversation"],
+["Entschuldigung, ist hier noch frei?","Excuse me, is this seat free?","माफ़ कीजिए, क्या यह जगह खाली है?","Everyday life"],
+["Einen schönen Tag noch!","Have a lovely day!","आपका दिन शुभ हो!","Greetings"],
+["Wo ist die Küche?","Where is the kitchen?","रसोईघर कहाँ है?","At home"],
+["Ich brauche eine Gabel und einen Löffel.","I need a fork and a spoon.","मुझे काँटा और चम्मच चाहिए।","In the kitchen"],
+["Wo kann ich frisches Obst kaufen?","Where can I buy fresh fruit?","मैं ताज़ा फल कहाँ खरीद सकता/सकती हूँ?","At the market"],
+["Ein Kilo Äpfel, bitte.","One kilo of apples, please.","एक किलो सेब दीजिए, कृपया।","At the market"],
+["Was kostet das Hemd?","How much does this shirt cost?","यह कमीज़ कितने की है?","Shopping mall"],
+["Kann ich dieses Kleid anprobieren?","Can I try on this dress?","क्या मैं यह ड्रेस पहनकर देख सकती/सकता हूँ?","Shopping mall"],
+["Ich brauche einen Arzt.","I need a doctor.","मुझे डॉक्टर की ज़रूरत है।","At the hospital"],
+["Wo ist die Apotheke?","Where is the pharmacy?","दवा की दुकान कहाँ है?","At the hospital"],
+["Ich habe starke Schmerzen.","I have severe pain.","मुझे तेज़ दर्द है।","At the hospital"],
+["Wo ist meine Klasse?","Where is my classroom?","मेरी कक्षा कहाँ है?","At school"],
+["Kann ich Hilfe bei der Hausaufgabe bekommen?","Can I get help with my homework?","क्या मुझे गृहकार्य में मदद मिल सकती है?","At school"],
+["Wann beginnt die Prüfung?","When does the exam start?","परीक्षा कब शुरू होती है?","At school"],
+["Ich habe morgen eine Besprechung.","I have a meeting tomorrow.","मेरी कल एक बैठक है।","At the office"],
+["Können Sie mir bitte Ihre E-Mail-Adresse geben?","Could you please give me your email address?","क्या आप कृपया अपना ईमेल पता दे सकते हैं?","At the office"]
+];
+const levelInfo={A1:{name:"Beginner",desc:"Your first words & everyday essentials",icon:"🌱"},A2:{name:"Elementary",desc:"Build confidence in everyday conversations",icon:"🌿"},B1:{name:"Intermediate",desc:"Share opinions and handle real-life situations",icon:"🌳"},B2:{name:"Upper intermediate",desc:"Express yourself with clarity and nuance",icon:"✨"}};
+const allWords=curriculum.flatMap((unit,ui)=>unit.words.map((w,wi)=>({id:`u${ui}-w${wi}`,de:w[0],en:w[1],hi:w[2],pron:w[3],example:w[4],exampleEn:w[5],emoji:w[6],level:unit.level,unit:unit.title,unitIndex:ui,wordIndex:wi})));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let state={};
+try{state=JSON.parse(localStorage.getItem("wortweg-state")||"{}")}catch(error){console.warn("Could not read saved learning progress.",error);state={}}
+state.learned=Array.isArray(state.learned)?state.learned:[];
+state.saved=Array.isArray(state.saved)?state.saved:[];
+state.minutes=Number.isFinite(state.minutes)?state.minutes:0;
+state.language=state.language==="hi"?"hi":"en";
+state.streak=Number.isFinite(state.streak)?Math.max(0,state.streak):0;
+state.visited=Array.isArray(state.visited)?state.visited:[];
+state.practiceDates=Array.isArray(state.practiceDates)?state.practiceDates:[];
+state.sound=state.sound!==false;
+let currentView="home",currentLevel="All",currentUnitIndex=null,flashLevel="All",flashIndex=0,flashQueue=[],quizIndex=0,quizAnswered=false,wordOfDayIndex=0,chatRecognition=null;
+function dateKey(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`}
+const todayKey=dateKey(new Date());
+const yesterdayDate=new Date();yesterdayDate.setDate(yesterdayDate.getDate()-1);
+if(state.lastPracticeDate&&state.lastPracticeDate!==todayKey&&state.lastPracticeDate!==dateKey(yesterdayDate))state.streak=0;
+if(state.activityDate!==todayKey){state.minutes=0;state.activityDate=todayKey}
+function persist(){try{localStorage.setItem("wortweg-state",JSON.stringify(state))}catch(error){console.warn("Could not save learning progress.",error)}}
+function translation(w){return state.language==="hi"?w.hi:w.en}
+function isLearned(word){return state.learned.includes(word.id)}
+function activeLevel(){return ["A1","A2","B1","B2"].find(l=>allWords.some(w=>w.level===l&&isLearned(w)))||"A1"}
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
+function speak(text){if(!state.sound){toast("Pronunciation is muted. Turn sound on to listen.");return}if(!("speechSynthesis"in window)){toast("Speech playback is not available in this browser.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.88;speechSynthesis.speak(u)}
+function logPractice(){if(state.lastPracticeDate!==todayKey){state.streak=state.lastPracticeDate===dateKey(yesterdayDate)?state.streak+1:1;state.lastPracticeDate=todayKey;if(!state.practiceDates.includes(todayKey))state.practiceDates.push(todayKey);state.practiceDates=state.practiceDates.slice(-400)}state.activityDate=todayKey;state.minutes=Math.min(10,state.minutes+1);persist();renderStats()}
+function renderStats(){const learned=state.learned.length;$("#stat-learned").textContent=learned;$("#stat-streak").textContent=state.streak;$("#streak-count").textContent=state.streak;$("#stat-goal").textContent=state.minutes;$("#stat-total").textContent=allWords.length;$("#hero-percent").textContent=Math.round(learned/allWords.length*100)+"%";$("#hero-title").textContent=learned?`You're growing your German, one word at a time.`:"Hallo! Ready to say hello?";$("#hero-copy").textContent=learned?`${learned} words in your pocket already. A little practice today keeps your journey moving.`:"Start with the essentials, build a daily habit, and find your voice in German—one lovely little word at a time.";$("#practice-minutes").textContent=state.minutes;$("#goal-progress").style.width=Math.min(100,state.minutes*10)+"%";$("#goal-copy").textContent=state.minutes>=10?"Daily goal reached—wunderbar! 🎉":`${10-state.minutes} minute${state.minutes===9?"":"s"} to your daily goal. Every little bit counts.`;const monday=new Date();monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const dayLabels=["M","T","W","T","F","S","S"];$("#streak-days").innerHTML=dayLabels.map((label,i)=>{const day=new Date(monday);day.setDate(day.getDate()+i);const done=state.practiceDates.includes(dateKey(day));return `<span class="streak-day"><i class="streak-dot ${done?"done":""}">${done?"✓":""}</i>${label}</span>`}).join("");$("#today-date").textContent=new Intl.DateTimeFormat("en",{weekday:"long",day:"numeric",month:"long"}).format(new Date()).toUpperCase();$("#hero-percent").parentElement.style.borderTopColor=learned?"var(--lime)":"rgba(255,255,255,.2)";$("#hero-percent").parentElement.style.borderRightColor=learned?"var(--lime)":"rgba(255,255,255,.2)";$("#streak-days").setAttribute("aria-label",`${state.streak} day learning streak`);$("#level-overview").innerHTML=["A1","A2","B1","B2"].map(l=>{const words=allWords.filter(w=>w.level===l);const done=words.filter(isLearned).length;return `<div class="level-row" data-level-go="${l}"><span class="level-icon ${l.toLowerCase()}">${l}</span><span><span class="level-title">${levelInfo[l].name}</span><span class="level-desc">${levelInfo[l].desc}</span></span><span class="level-meta">${done}/${words.length}<i class="mini-track"><i style="width:${Math.round(done/words.length*100)}%"></i></i></span></div>`}).join("")}
+function renderWordOfDay(){const pool=allWords.filter(w=>w.level===activeLevel());if(!pool.length)return;const w=pool[wordOfDayIndex%pool.length];$("#word-of-day").innerHTML=`<div class="word-label">${w.emoji} &nbsp; WORD TO MAKE YOURS</div><div class="word-german">${w.de}</div><div class="word-pron">/${w.pron}/ &nbsp; · &nbsp; ${w.level}</div><div class="word-translation">${translation(w)}</div><div class="word-example"><i>${w.example}</i><br>${w.exampleEn}</div><div class="word-actions"><button class="small-action" data-speak="${w.de}">🔊 Listen</button><button class="small-action" data-save="${w.id}">${state.saved.includes(w.id)?"♥ Saved":"+ Save word"}</button><button class="heart-btn" data-save="${w.id}" aria-label="Save word">${state.saved.includes(w.id)?"♥":"♡"}</button></div>`}
+function renderJourneyTabs(){const tabs=["All","A1","A2","B1","B2"];$("#journey-tabs").innerHTML=tabs.map(l=>`<button class="tab-btn ${currentLevel===l?"active":""}" data-journey-level="${l}">${l==="All"?"All levels":l+" · "+levelInfo[l].name}</button>`).join("");$("#journey-grid").innerHTML=curriculum.filter(u=>currentLevel==="All"||u.level===currentLevel).map(u=>{const unitIndex=curriculum.indexOf(u);const done=allWords.filter(w=>w.unitIndex===unitIndex&&isLearned(w)).length;const key=u.level.toLowerCase();return `<article class="unit-card"><div class="unit-top"><span class="unit-badge badge-${key}">${u.level} · ${levelInfo[u.level].name}</span><span style="font-size:17px">${levelInfo[u.level].icon}</span></div><h3>${u.title}</h3><p>${u.topic}</p><div class="unit-bottom"><span>${done}/${u.words.length} words learned</span><button class="unit-start" data-unit="${unitIndex}">Explore words →</button></div></article>`}).join("")}
+function renderVocabFilters(){const levels=["All","A1","A2","B1","B2","Saved"];$("#vocab-filters").innerHTML=levels.map(l=>`<button class="filter-chip ${currentLevel===l?"active":""}" data-vocab-level="${l}">${l==="All"?"All words":l==="Saved"?"♥ Saved":l}</button>`).join("")}
+function renderVocab(){const q=$("#word-search").value.trim().toLowerCase();let words=allWords.filter(w=>(currentUnitIndex===null||w.unitIndex===currentUnitIndex)&&(currentLevel==="All"||w.level===currentLevel||(currentLevel==="Saved"&&state.saved.includes(w.id)))&&(!q||[w.de,w.en,w.hi,w.unit].some(x=>x.toLowerCase().includes(q))));$("#vocab-count").textContent=`${words.length} word${words.length===1?"":"s"}`;$("#vocab-list").innerHTML=words.length?words.map(w=>`<article class="vocab-item"><div class="vocab-symbol">${w.emoji}</div><div class="vocab-main"><strong>${w.de}</strong><small>${w.pron} · ${w.level} · ${w.unit}</small></div><div class="vocab-translation">${translation(w)}<small>${isLearned(w)?"✓ Learned":""}</small></div><div class="vocab-controls"><button data-speak="${w.de}" aria-label="Hear ${w.de}">🔊</button><button data-save="${w.id}" aria-label="Save ${w.de}">${state.saved.includes(w.id)?"♥":"♡"}</button></div></article>`).join(""):`<div class="empty-state">No words found. Try another search or level.</div>`}
+function filteredFlash(){return allWords.filter(w=>flashLevel==="All"||w.level===flashLevel)}
+function initFlash(){flashQueue=filteredFlash();flashIndex=0;renderFlash()}
+function renderFlash(){const w=flashQueue[flashIndex];const host=$("#flash-content");if(!w){host.innerHTML='<div class="empty-state">No flashcards at this level yet.</div>';return}host.innerHTML=`<div class="flash-toolbar"><span>Card ${flashIndex+1} of ${flashQueue.length}</span><span>${w.level} · ${w.emoji}</span></div><div class="flash-card" id="flash-card" tabindex="0" role="button" aria-label="Flashcard. Activate to reveal the translation."><div class="flash-inner"><div class="flash-side flash-front"><div class="flash-label">Translate into ${state.language==="hi"?"Hindi":"English"}</div><div class="flash-word">${w.de}</div><div class="flash-hint">/${w.pron}/ · tap to reveal</div><button class="small-action" data-speak="${w.de}" style="margin-top:18px">🔊 Hear German</button></div><div class="flash-side flash-back"><div class="flash-label">${w.level} · ${w.unit}</div><div class="flash-translation">${translation(w)}</div><div class="flash-example"><i>${w.example}</i><br>${w.exampleEn}</div><button class="small-action" data-speak="${w.de}" style="margin-top:15px">🔊 Listen again</button></div></div></div><div class="flash-controls"><button class="round-control" data-flash="prev" aria-label="Previous card">←</button><button class="again-btn" data-flash="again">↻ &nbsp; Practice again</button><button class="known-btn" data-flash="known">✓ &nbsp; I know this</button><button class="round-control" data-flash="next" aria-label="Next card">→</button></div><div class="flash-help">Tip: learn the article with each German noun—<b>der</b>, <b>die</b>, or <b>das</b>.</div>`}
+function buildFlashFilters(){const levels=["All","A1","A2","B1","B2"];$("#flash-filters").innerHTML=levels.map(l=>`<button class="filter-chip ${flashLevel===l?"active":""}" data-flash-level="${l}">${l==="All"?"All levels":l}</button>`).join("")}
+function newQuiz(){const pool=allWords.filter(w=>w.level===activeLevel());const word=pool[Math.floor(Math.random()*pool.length)];const choices=[word];while(choices.length<4){const candidate=pool[Math.floor(Math.random()*pool.length)];if(!choices.some(w=>w.de===candidate.de))choices.push(candidate)}choices.sort(()=>Math.random()-.5);quizIndex++;quizAnswered=false;$("#quiz-card").innerHTML=`<div class="quiz-top"><span>WORD CHECK · ${word.level}</span><span>Question ${quizIndex}</span></div><div class="quiz-track"><i style="width:${((quizIndex-1)%10+1)*10}%"></i></div><div class="quiz-prompt"><small>What does this German word mean?</small><h2>${word.de}</h2><p>/${word.pron}/ &nbsp; <button class="text-link" data-speak="${word.de}">🔊 listen</button></p></div><div class="answer-list">${choices.map(c=>`<button class="answer-btn" data-answer="${encodeURIComponent(c.id)}">${translation(c)}</button>`).join("")}</div><div class="quiz-feedback" id="quiz-feedback"></div><button class="quiz-next" id="quiz-next" hidden>Next question &nbsp; →</button>`;$("#quiz-card").dataset.answer=encodeURIComponent(word.id)}
+function renderPhrases(){const q=$("#phrase-search").value.trim().toLowerCase();const found=phrases.filter(p=>!q||p.join(" ").toLowerCase().includes(q));$("#phrase-grid").innerHTML=found.length?found.map(p=>`<article class="phrase-card"><div class="phrase-category">${p[3]}</div><div class="phrase-german">${p[0]}</div><div class="phrase-english">${p[1]}</div><div class="phrase-footer"><span class="phrase-hindi">${p[2]}</span><button data-speak="${p[0]}" aria-label="Hear phrase">🔊</button></div></article>`).join(""):'<div class="empty-state">No phrases match your search.</div>'}
+function navigate(view){currentView=view;$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));$$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));const labels={home:"Home",journey:"My journey",vocabulary:"Vocabulary",flashcards:"Flashcards",practice:"Practice",phrases:"Phrasebook","voice-chat":"Talk"};$("#crumb").textContent=labels[view]||"Home";if(view==="journey")renderJourneyTabs();if(view==="vocabulary"){renderVocabFilters();renderVocab()}if(view==="flashcards"){buildFlashFilters();if(!flashQueue.length)initFlash();else renderFlash()}if(view==="practice"&&!$("#quiz-card").dataset.answer)newQuiz();if(view==="phrases")renderPhrases();window.scrollTo({top:0,behavior:"smooth"})}
+$$(".nav-btn").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.view)));
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
+$("#language-select").value=state.language;
+$("#language-select").addEventListener("change",e=>{state.language=e.target.value;persist();renderStats();renderWordOfDay();if(currentView==="vocabulary")renderVocab();if(currentView==="flashcards")renderFlash();if(currentView==="practice")newQuiz();toast(state.language==="hi"?"सीखने की भाषा हिन्दी है":"Learning language set to English")});
+$("#sound-toggle").addEventListener("click",()=>{state.sound=!state.sound;$("#sound-toggle").textContent=state.sound?"🔊":"🔇";persist();toast(state.sound?"German pronunciation on":"German pronunciation muted")});
+$("#next-word").addEventListener("click",()=>{wordOfDayIndex++;renderWordOfDay()});
+$("#word-search").addEventListener("input",renderVocab);
+$("#phrase-search").addEventListener("input",renderPhrases);
+function normalizeChatText(text){return text.toLocaleLowerCase("en").replace(/[^\p{L}\p{N}\s']/gu,"").replace(/\s+/g," ").trim()}
+function translateChatText(text){const normalized=normalizeChatText(text);const phrase=phrases.find(item=>normalizeChatText(item[1])===normalized);if(phrase)return phrase[0];const word=allWords.find(item=>normalizeChatText(item.en)===normalized);return word?word.de:null}
+function addChatMessage(text,role,translationText){const message=document.createElement("div");message.className=`chat-message ${role}`;message.textContent=text;if(translationText){const audioButton=document.createElement("button");audioButton.type="button";audioButton.textContent="🔊 Hear German";audioButton.dataset.speak=translationText;message.appendChild(audioButton)}$("#chat-messages").appendChild(message);$("#chat-messages").scrollTop=$("#chat-messages").scrollHeight}
+function submitChatText(text){const inputText=text.trim();if(!inputText)return;addChatMessage(inputText,"user");const translated=translateChatText(inputText);if(translated){addChatMessage(translated,"assistant",translated);$("#chat-status").textContent="German translation ready.";speak(translated)}else{addChatMessage("I don’t have that phrase in my offline phrasebook yet. Try one of the examples, a phrase from the Phrasebook, or a single vocabulary word.","assistant");$("#chat-status").textContent="Phrase not found in the offline phrasebook."}logPractice()}
+$("#chat-form").addEventListener("submit",event=>{event.preventDefault();submitChatText($("#chat-input").value);$("#chat-input").value="";$("#chat-input").focus()});
+$("#chat-mic").addEventListener("click",()=>{const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){$("#chat-status").textContent="Speech recognition isn’t supported by this browser. You can type a phrase instead.";return}if(chatRecognition){chatRecognition.abort();return}const recognition=new Recognition();chatRecognition=recognition;recognition.lang="en-US";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{$("#chat-mic").setAttribute("aria-pressed","true");$("#chat-mic").textContent="■ Stop";$("#chat-status").textContent="Listening… speak in English."};recognition.onresult=event=>{const transcript=event.results[0][0].transcript;$("#chat-input").value=transcript;submitChatText(transcript)};recognition.onerror=event=>{$("#chat-status").textContent=event.error==="aborted"?"Stopped listening.":event.error==="not-allowed"?"Microphone permission was denied. Allow access in your browser settings or type a phrase.":`Speech recognition error: ${event.error}. Try typing your phrase.`};recognition.onend=()=>{$("#chat-mic").setAttribute("aria-pressed","false");$("#chat-mic").textContent="🎙 Speak";chatRecognition=null;if($("#chat-status").textContent==="Listening… speak in English.")$("#chat-status").textContent="No speech detected. Try again or type a phrase."};try{recognition.start()}catch(error){chatRecognition=null;$("#chat-status").textContent=`Could not start speech recognition: ${error.message}`}})
+document.addEventListener("click",e=>{const card=e.target.closest("#flash-card");if(card&&!e.target.closest("button")){card.classList.toggle("flipped");return}const target=e.target.closest("button");if(!target)return;
+  if(target.dataset.chatPrompt){$("#chat-input").value=target.dataset.chatPrompt;$("#chat-form").requestSubmit()}
+  if(target.dataset.vocabLevel){currentLevel=target.dataset.vocabLevel;currentUnitIndex=null;renderVocabFilters();renderVocab()}
+  if(target.dataset.journeyLevel){currentLevel=target.dataset.journeyLevel;renderJourneyTabs()}
+  if(target.dataset.flashLevel){flashLevel=target.dataset.flashLevel;buildFlashFilters();initFlash()}
+  if(target.dataset.unit!==undefined){const unitIndex=Number(target.dataset.unit);const unit=curriculum[unitIndex];currentLevel=unit.level;currentUnitIndex=unitIndex;$("#word-search").value="";navigate("vocabulary");$("#vocab-list").scrollIntoView({behavior:"smooth",block:"start"});toast(`${unit.level} · ${unit.title}`)}
+  if(target.dataset.speak)speak(target.dataset.speak);
+  if(target.dataset.save){const id=target.dataset.save;if(state.saved.includes(id)){state.saved=state.saved.filter(x=>x!==id);toast("Removed from your saved words")}else{state.saved.push(id);toast("Saved to your word collection ♥")}persist();renderWordOfDay();if(currentView==="vocabulary")renderVocab()}
+  if(target.dataset.flash==="prev"||target.dataset.flash==="next"||target.dataset.flash==="again"){flashIndex=(flashIndex+(target.dataset.flash==="prev"?-1:1)+flashQueue.length)%flashQueue.length;renderFlash()}
+  if(target.dataset.flash==="known"){const w=flashQueue[flashIndex];if(!isLearned(w))state.learned.push(w.id);logPractice();persist();renderStats();flashIndex=(flashIndex+1)%flashQueue.length;renderFlash();toast("Lovely work—word learned! ✨")}
+  if(target.dataset.answer){if(quizAnswered)return;quizAnswered=true;const chosen=decodeURIComponent(target.dataset.answer);const correct=decodeURIComponent($("#quiz-card").dataset.answer);const buttons=$$(".answer-btn");buttons.forEach(b=>{b.disabled=true;const value=decodeURIComponent(b.dataset.answer);if(value===correct)b.classList.add("correct");else if(value===chosen)b.classList.add("wrong")});if(chosen===correct){$("#quiz-feedback").textContent="Richtig! That's exactly right. ✨";if(!state.learned.includes(correct))state.learned.push(correct);toast("Correct answer—well done!")}else{$("#quiz-feedback").textContent="Not quite—and now you'll remember it. 🌱";toast("Good practice! Keep going.")}logPractice();persist();renderStats();$("#quiz-next").hidden=false}
+  if(target.id==="quiz-next")newQuiz()
+});
+document.addEventListener("keydown",e=>{if(currentView==="flashcards"&&e.key===" "&&!["INPUT","BUTTON"].includes(document.activeElement.tagName)){e.preventDefault();$("#flash-card")?.classList.toggle("flipped")}});
+$("#sound-toggle").textContent=state.sound?"🔊":"🔇";
+renderStats();renderWordOfDay();renderJourneyTabs();renderVocabFilters();renderVocab();buildFlashFilters();initFlash();newQuiz();renderPhrases();
+</script>
+</body>
+</html>
